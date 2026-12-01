@@ -2,7 +2,7 @@
 
 This repository reproduces the main math results of Yue et al., *"Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?"* ([arXiv:2504.13837](https://arxiv.org/abs/2504.13837), NeurIPS 2025 oral). The paper finds that reinforcement learning with verifiable rewards (RLVR) makes a model better at pass@1 but narrows the set of problems it can solve at all, so that the base model overtakes it when both are given many attempts. We sampled about 73,000 graded solutions from three Qwen2.5-based model pairs with the authors' own evaluation code, rebuilt four of the paper's figures from them, and added four experiments of our own. All samples are committed, so every number can be recomputed on a CPU.
 
-Course project for **CSC_53432_EP Large Language Models (2026)** at **École Polytechnique, Palaiseau**, taught by **Professor Guokan Shang**. 
+Course project for **CSC_53432_EP Large Language Models (2026)** at **École Polytechnique, Paris**, taught by **Professor Guokan Shang**. 
 Full project report included and available at [REPORT.md](REPORT.md).
 
 ## How it works
