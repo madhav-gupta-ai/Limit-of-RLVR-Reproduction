@@ -1,0 +1,9 @@
+# authors code, fetched and patched by setup.sh
+limit-of-RLVR/
+# sampling env, model weights, caches, per-chunk logs
+env/
+models/
+.cache/
+logs/
+__pycache__/
+*.pyc

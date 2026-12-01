@@ -1,0 +1,2 @@
+base: answer entropy 4.41 bits/problem, mean 1264 tokens/sample, maj@1=0.077 maj@2=0.074 maj@4=0.093 maj@8=0.118 maj@16=0.140 maj@32=0.142 maj@64=0.148
+SimpleRL-Zoo (RL): answer entropy 3.30 bits/problem, mean 1484 tokens/sample, maj@1=0.157 maj@2=0.160 maj@4=0.180 maj@8=0.202 maj@16=0.217 maj@32=0.229 maj@64=0.233

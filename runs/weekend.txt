@@ -1,0 +1,18 @@
+# weekend of 2026-10-17/18 on roussette (no curfew Sat/Sun). Order: add-on F generation, then Fig. 11 to N=512.
+DeepSeek-R1-Distill-Qwen-7B aime24 1 3000 r1-distill
+Qwen2.5-Math-7B-Oat-Zero aime24 9 3000
+Qwen2.5-Math-7B aime24 9 3000
+Qwen2.5-Math-7B-Oat-Zero aime24 10 3000
+Qwen2.5-Math-7B aime24 10 3000
+Qwen2.5-Math-7B-Oat-Zero aime24 11 3000
+Qwen2.5-Math-7B aime24 11 3000
+Qwen2.5-Math-7B-Oat-Zero aime24 12 3000
+Qwen2.5-Math-7B aime24 12 3000
+Qwen2.5-Math-7B-Oat-Zero aime24 13 3000
+Qwen2.5-Math-7B aime24 13 3000
+Qwen2.5-Math-7B-Oat-Zero aime24 14 3000
+Qwen2.5-Math-7B aime24 14 3000
+Qwen2.5-Math-7B-Oat-Zero aime24 15 3000
+Qwen2.5-Math-7B aime24 15 3000
+Qwen2.5-Math-7B-Oat-Zero aime24 16 3000
+Qwen2.5-Math-7B aime24 16 3000

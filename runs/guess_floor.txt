@@ -1,0 +1,5 @@
+# add-on C, guessing floor: answer-only prompt ("Question: ...\nAnswer: ", template cot), 16 tokens, 512 samples/problem, one chunk each
+Qwen2.5-7B aime24 1 16 cot 512
+Qwen-2.5-7B-SimpleRL-Zoo aime24 1 16 cot 512
+Qwen2.5-7B amc23 1 16 cot 512
+Qwen-2.5-7B-SimpleRL-Zoo amc23 1 16 cot 512

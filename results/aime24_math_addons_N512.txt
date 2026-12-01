@@ -1,0 +1,2 @@
+base: answer entropy 4.18 bits/problem, mean 977 tokens/sample, maj@1=0.133 maj@2=0.131 maj@4=0.176 maj@8=0.225 maj@16=0.253 maj@32=0.261 maj@64=0.258 maj@128=0.258 maj@256=0.262 maj@512=0.267
+Oat-Zero (RL): answer entropy 3.34 bits/problem, mean 1181 tokens/sample, maj@1=0.305 maj@2=0.300 maj@4=0.348 maj@8=0.373 maj@16=0.391 maj@32=0.397 maj@64=0.401 maj@128=0.410 maj@256=0.416 maj@512=0.433

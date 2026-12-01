@@ -1,0 +1,18 @@
+{
+    "num_samples": 30,
+    "num_scores": 960,
+    "timeout_samples": 0,
+    "empty_samples": 9,
+    "acc": 13.2,
+    "pass_acc": 50.0,
+    "pass@k": {
+        "1": 13.2,
+        "2": 21.0,
+        "4": 29.0,
+        "8": 35.2,
+        "16": 41.8,
+        "32": 50.0
+    },
+    "time_use_in_second": 1526.1113379001617,
+    "time_use_in_minite": "25:26"
+}

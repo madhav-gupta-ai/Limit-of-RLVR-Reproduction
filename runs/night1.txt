@@ -1,0 +1,5 @@
+# roussette, first night (13 Oct 2026), before the four-server split
+Qwen-2.5-7B-SimpleRL-Zoo aime24 1 16000
+Qwen2.5-7B aime24 1 16000
+Qwen-2.5-7B-SimpleRL-Zoo aime24 2 16000
+Qwen2.5-7B aime24 2 16000

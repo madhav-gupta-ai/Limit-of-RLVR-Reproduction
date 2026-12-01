@@ -1,0 +1,36 @@
+diff --git a/math/eval_math_nodes.sh b/math/eval_math_nodes.sh
+index b59c1ee..ad415f6 100644
+--- a/math/eval_math_nodes.sh
++++ b/math/eval_math_nodes.sh
+@@ -111,7 +111,7 @@ base_checkpoint_path="EVAL/checkpoints/${RUN_NAME}"
+ 
+ remove_dir=$base_checkpoint_path/global_step_0/
+ 
+-init_model_path="" # YOU NEED TO CHANGE IT
++init_model_path="$(cd ../../../.. && pwd)/models/$INIT_MODEL_PATH" # YOU NEED TO CHANGE IT (cwd here is math/examples/math_eval, see line 3)
+ 
+ chmod +x sh/convert_and_evaluate_gpu_nodes.sh
+ 
+@@ -230,5 +230,4 @@ python sh/collect_results.py \
+     --wandb_api_key "${WANDB_API_KEY}" \
+     --wandb_run_name $RUN_NAME \
+     --temperature $temperature \
+-    --benchmarks $benchmarks \
+-    --use_wandb
++    --benchmarks $benchmarks
+diff --git a/math/examples/math_eval/utils.py b/math/examples/math_eval/utils.py
+index c23339c..7cae624 100644
+--- a/math/examples/math_eval/utils.py
++++ b/math/examples/math_eval/utils.py
+@@ -172,6 +172,11 @@ PROMPT_TEMPLATES = {
+         "{output}",
+         "\n\n"
+     ),
++    "r1-distill": (   # EDITS.md #3: DeepSeek-R1-Distill chat format (DeepSeek's recommended usage: no system prompt, boxed instruction in the user turn)
++        "<｜User｜>{input}\nPlease reason step by step, and put your final answer within \\boxed{{}}.<｜Assistant｜><think>\n",
++        "{output}",
++        "\n\n",
++    ),
+     "deepseek-r1": (
+         'A conversation between User and Assistant. The user asks a question, and the Assistant solves it. The assistant first thinks about the reasoning process in the mind and then provides the user with the answer. The reasoning process and answer are enclosed within <think> </think> and <answer> </answer> tags, respectively, i.e., <think> reasoning process here </think> <answer> answer here </answer>. User: {input}. Assistant:',
+         "{output}",

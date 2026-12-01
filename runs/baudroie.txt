@@ -1,0 +1,11 @@
+# model benchmark seed max_tokens   (one chunk per line; run top to bottom)
+Qwen-2.5-7B-SimpleRL-Zoo aime24 7 16000
+Qwen2.5-7B aime24 7 16000
+Qwen-2.5-7B-SimpleRL-Zoo aime24 8 16000
+Qwen2.5-7B aime24 8 16000
+Qwen-2.5-7B-SimpleRL-Zoo aime24 9 16000
+Qwen2.5-7B aime24 9 16000
+Qwen-2.5-7B-SimpleRL-Zoo aime24 10 16000
+Qwen2.5-7B aime24 10 16000
+Qwen-2.5-7B-SimpleRL-Zoo aime24 11 16000
+Qwen2.5-7B aime24 11 16000
