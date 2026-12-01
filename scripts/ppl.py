@@ -1,6 +1,6 @@
-# Add-on E (Fig. 6): perplexity of the saved AIME24 responses (seed 1) under the base model.
+# Fig. 6: perplexity of the saved AIME24 responses (seed 1) under the base model.
 # python scripts/ppl.py [7b|math]: 7b = Qwen2.5-7B vs SimpleRL-Zoo scored under Qwen2.5-7B (default);
-# math = Qwen2.5-Math-7B vs Oat-Zero vs DeepSeek-R1-Distill-Qwen-7B (add-on F) scored under Qwen2.5-Math-7B.
+# math = Qwen2.5-Math-7B vs Oat-Zero vs DeepSeek-R1-Distill-Qwen-7B (add-on D) scored under Qwen2.5-Math-7B.
 # Prompt = the repo's qwen-boxed template, exactly as construct_prompt builds it with zero demos.
 import sys, json, math
 import numpy as np, torch

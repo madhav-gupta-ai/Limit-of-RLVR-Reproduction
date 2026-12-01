@@ -37,7 +37,7 @@ curve starts lower but climbs more steeply, crosses the RL curve somewhere betwe
 - Fig. 5 / Table 2: which problems each model solves at least once.
 - Fig. 6: perplexity of the RL model's responses measured by the base model.
 - Fig. 11: a second, stronger pair, Qwen2.5-Math-7B vs Oat-Zero, on AIME24.
-- Fig. 7 (indirectly, via our add-on F): distillation adds new reasoning, RL does not.
+- Fig. 7 (indirectly, via our add-on D): distillation adds new reasoning, RL does not.
 
 ---
 
@@ -55,8 +55,8 @@ context window is only 4,096 tokens, where we used 3,000 (Section 6).
 | pair | base model | RL model | trained how | used for |
 |---|---|---|---|---|
 | 7B | Qwen2.5-7B | Qwen-2.5-7B-SimpleRL-Zoo | GRPO on math, from the base | Fig. 2, Fig. 5, Fig. 6, add-ons A/B/C |
-| Math-7B | Qwen2.5-Math-7B | Qwen2.5-Math-7B-Oat-Zero | Dr. GRPO on math, from the base | Fig. 11, add-on F |
-| distilled | Qwen2.5-Math-7B | DeepSeek-R1-Distill-Qwen-7B (not RL: fine-tuned on R1 traces) | distillation | add-on F |
+| Math-7B | Qwen2.5-Math-7B | Qwen2.5-Math-7B-Oat-Zero | Dr. GRPO on math, from the base | Fig. 11, add-on D |
+| distilled | Qwen2.5-Math-7B | DeepSeek-R1-Distill-Qwen-7B (not RL: fine-tuned on R1 traces) | distillation | add-on D |
 
 Benchmarks: AIME24 (30 problems, integer answers 0–999) and AMC23 (40 problems, mostly small integers).
 
@@ -75,8 +75,8 @@ counts as an attempt and is almost always wrong. Nothing is filtered out, in the
 |---|---|---|---|---|
 | 13 Oct night | roussette | 7B pair, AIME24, seeds 1–2 (first look at N=64) | 4 | 4 |
 | 15–16 Oct, two nights | roussette, baudroie, labre, mulet | 7B pair AIME24 seeds 3–16 (to N=512); AMC23 seeds 1–4 (N=128); Math-7B pair AIME24 seeds 1–8 (N=256) | 28 + 8 + 16 | 26 + 5 + 8 |
-| 16 Oct evening | roussette | add-on C (guessing floor), add-on E (= Fig. 6 perplexity) | 4 + scoring | 1 |
-| 17 Oct (Saturday, no curfew) | roussette | add-on F (distilled model + scoring); Math-7B pair seeds 9–16 (Fig. 11 to N=512) | 1 + 16 | 2 + 8 |
+| 16 Oct evening | roussette | add-on C (guessing floor), Fig. 6 perplexity | 4 + scoring | 1 |
+| 17 Oct (Saturday, no curfew) | roussette | add-on D (distilled model + scoring); Math-7B pair seeds 9–16 (Fig. 11 to N=512) | 1 + 16 | 2 + 8 |
 
 Totals: 77 chunks, about 73,000 graded reasoning responses plus 72,000 answer-only samples for the guessing floor,
 roughly 55 GPU-hours. Measured time per chunk on an RTX 3090: 7B pair on AIME24 54 min (base) / 57 min (RL);
@@ -155,7 +155,7 @@ problem the base solves 55 times out of 512 and the RL model never is the cleare
 it lost a problem. The bar chart also shows the sharpening directly: on problems both solve, the RL model's bar is
 usually higher (it solves them more reliably), while the base has more problems with a small but non-zero rate.
 
-### 3.3 Fig. 6: perplexity of the RL model's answers under the base model (our add-on E)
+### 3.3 Fig. 6: perplexity of the RL model's answers under the base model
 
 Idea: if RL only re-weights what the base already does, then the RL model's solutions should look like ordinary
 base-model text. We measure that by *perplexity*: feed the base model the problem (with the same prompt) followed by
@@ -172,7 +172,7 @@ both models, 960 each, under the base Qwen2.5-7B (responses over 4,096 tokens, a
 
 The RL model's responses are *more* likely under the base than the base's own samples. That is the paper's Fig. 6:
 RL moves the model towards the most typical part of the base's own distribution. Nothing in the RL model's
-reasoning is new to the base. (Compare this with add-on F in Section 4.4, where a distilled model gives the opposite
+reasoning is new to the base. (Compare this with add-on D in Section 4.4, where a distilled model gives the opposite
 picture.)
 
 ### 3.4 Fig. 11: Qwen2.5-Math-7B vs Oat-Zero (not reproduced)
@@ -216,8 +216,8 @@ with the Oat prompt and a 3,600-token cap (the real limit given the longest prom
 
 ## 4. Our additional experiments
 
-Lettered as in our plan. A and B were done first (already at N=64), C and E on 16 October, F on 17 October.
-E is the perplexity reproduction above (Section 3.3); a planned add-on D (smaller model sizes) was dropped.
+A and B were done first (already at N=64), C on 16 October (the same evening as the Fig. 6 perplexity scoring),
+D on 17 October. A planned fifth experiment (the crossover at smaller model sizes) was dropped.
 
 ### 4.1 Add-on A: majority voting and answer diversity
 
@@ -297,7 +297,7 @@ reaching 97.5% at k=128), because the answer space is small; this is a reason to
 Interesting detail: the RL model is a *worse* guesser than the base on both benchmarks, again consistent with RL
 narrowing the distribution.
 
-### 4.4 Add-on F: distillation vs RL, seen through the base model
+### 4.4 Add-on D: distillation vs RL, seen through the base model
 
 *Question.* The paper's closing argument (its Fig. 7) is that distillation, unlike RL, adds genuinely new
 reasoning. Fig. 6 tested the RL half of that with perplexity. We test the distillation half the same way.
@@ -333,12 +333,12 @@ perplexity test can tell the two kinds of training apart.
 | Fig. 2, AIME24 (7B) | base overtakes RL at large k | crosses at k≈64–128; base 66.7% vs 63.3% at k=512 | reproduced |
 | Fig. 2, AMC23 (7B) | same | crosses at k≈32–64; base 97.5% vs 92.5% at k=128 | reproduced |
 | Fig. 5 / Table 2 | RL's solvable set ⊂ base's | AIME24 3 base-only vs 2 RL-only (each 1/512); AMC23 3 vs 1 | reproduced |
-| Fig. 6 (add-on E) | RL responses have low PPL under base | 1.13 (RL) vs 1.16 (base's own) | reproduced |
+| Fig. 6 | RL responses have low PPL under base | 1.13 (RL) vs 1.16 (base's own) | reproduced |
 | Fig. 11, Math-7B vs Oat-Zero | base overtakes RL | RL still 10 points ahead at k=512 | **not reproduced** (cap, prompt, N) |
 | A: maj@k, entropy | (discussed in words) | voting plateaus, RL stays ahead under voting; RL answers 3× less diverse | supports the paper; qualifies its practical meaning |
 | B: pass@tokens | — | base overtakes earlier per token; ~8k repetition-loop ceiling in both models | supports the paper |
 | C: guessing floor | (hand-checked CoTs) | 13% at k=512 on AIME24 vs 67% reasoning; 37.5% on AMC23 | large-k success is not guessing, AIME24 is the safer benchmark |
-| F: distilled model PPL | distillation adds new reasoning (Fig. 7) | distilled responses PPL 1.87 vs 1.10 for RL under the same base, no overlap | supports the paper, new evidence |
+| D: distilled model PPL | distillation adds new reasoning (Fig. 7) | distilled responses PPL 1.87 vs 1.10 for RL under the same base, no overlap | supports the paper, new evidence |
 
 The central claim holds in our hands for the pair the paper is built around, and the mechanism the paper proposes
 (sharpening, not new capability) is visible from three independent angles: which problems get solved, how diverse
@@ -373,7 +373,8 @@ the claim or of our budget is exactly the question a follow-up should settle.
 - `samples/<run>/eval_results/global_step_0/<bench>/*.jsonl`: every sampled response with its grade, one file per
   chunk (run names `<model>_<bench>_temp0.6_n32_seed<s>`).
 - `scripts/`: `passk.py` (Fig. 2 / Fig. 11), `overlap.py` (Fig. 5), `addons.py` (A, B), `guess_floor.py` (C),
-  `ppl.py` (E; `ppl.py math` is F), `run_chunks.sh` (samples the chunks of a job list in `runs/`). The analysis
+  `ppl.py` (Fig. 6; `ppl.py math` is D), `run_chunks.sh` (samples the chunks of a job list in `runs/`). The analysis
   scripts take the number of seeds, the benchmark and the model pair, e.g. `python scripts/passk.py 16 aime24`,
   `python scripts/passk.py 8 aime24 math`.
 - `setup.sh`: fetches the authors' code and applies `EDITS.md`; `./setup.sh gpu` also builds the sampling environment.
+- `slides/index.html`: the slides of the talk (19 October 2026), a self-contained HTML deck.

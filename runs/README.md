@@ -15,4 +15,4 @@ machine ran what.
 | `labre.txt` | labre | 15–16 Oct | AIME24 seeds 12–16, same pair |
 | `mulet.txt` | mulet | 15–16 Oct | AMC23 seeds 1–4, same pair; AIME24 seeds 1–8, Qwen2.5-Math-7B and Oat-Zero |
 | `guess_floor.txt` | roussette | 16 Oct | add-on C: answer-only prompt, 16 tokens, 512 samples per problem |
-| `weekend.txt` | roussette | 17 Oct | add-on F: DeepSeek-R1-Distill-Qwen-7B; AIME24 seeds 9–16, Qwen2.5-Math-7B and Oat-Zero |
+| `weekend.txt` | roussette | 17 Oct | add-on D: DeepSeek-R1-Distill-Qwen-7B; AIME24 seeds 9–16, Qwen2.5-Math-7B and Oat-Zero |

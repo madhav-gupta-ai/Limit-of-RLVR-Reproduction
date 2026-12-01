@@ -5,6 +5,8 @@ This repository reproduces the main math results of Yue et al., *"Does Reinforce
 Course project for **CSC_53432_EP Large Language Models (2026)** at **École Polytechnique, Paris**, taught by **Professor Guokan Shang**. 
 Full project report included and available at [REPORT.md](REPORT.md).
 
+The slides from the 20-minute talk are in [slides/index.html](slides/index.html): open the file in a browser and step through with the arrow keys.
+
 ## How it works
 
 ![pass@k on AIME24, Qwen2.5-7B vs SimpleRL-Zoo, N=512](results/aime24_passk_N512.png)
@@ -42,7 +44,7 @@ python scripts/passk.py 16 aime24 math       # Fig. 11, Qwen2.5-Math-7B vs Oat-Z
 python scripts/overlap.py 4 amc23            # Fig. 5 / Table 2, problems solved by each model
 python scripts/addons.py 16 aime24           # add-ons A and B: maj@k, answer entropy, pass@tokens
 python scripts/guess_floor.py aime24         # add-on C: answer-only guessing floor
-python scripts/ppl.py math                   # Fig. 6 / add-on F: perplexity under the base (GPU)
+python scripts/ppl.py math                   # add-on D: perplexity under the base (GPU; no argument = Fig. 6)
 ```
 
 | Option | Meaning |
@@ -69,7 +71,7 @@ scripts/run_chunks.sh runs/roussette.txt     # one line per chunk; chunks alread
 | A: majority vote | — | maj@k plateaus early; RL stays ahead; RL answers carry 3.8 vs 5.4 bits of entropy | supports the paper |
 | B: pass@tokens | — | per generated token the base overtakes even earlier | supports the paper |
 | C: guessing floor | — | 16-token guessing reaches 13% at k=512 on AIME24, against 67% with reasoning | large-k success is not guessing |
-| F: distilled model | distillation adds new reasoning | median perplexity 1.87 for R1-Distill vs 1.10 for Oat-Zero under the same base | supports the paper |
+| D: distilled model | distillation adds new reasoning | median perplexity 1.87 for R1-Distill vs 1.10 for Oat-Zero under the same base | supports the paper |
 
 The paper's central claim holds for the Qwen2.5-7B pair on both benchmarks. Three separate measurements point to the same mechanism: which problems get solved, how varied the final answers are, and how the base model scores the RL model's text. Fig. 11 is the exception. Our 3,000-token cap cut off 12% of the base model's answers against 6% of Oat-Zero's, and we used a different prompt from the paper's for that pair, so the result is reported as not reproduced at our budget and settings. Results come from one set of N samples per model, and N is half the paper's on AIME24. [REPORT.md](REPORT.md) has the full figures, tables and caveats.
 
