@@ -1288,7 +1288,7 @@ const editor = {
     const html = '<!DOCTYPE html>\n' + clone.outerHTML;
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
-    a.download = 'index.html'; a.click();
+    a.download = 'slides.html'; a.click();
   }
 };
 editor.restore();

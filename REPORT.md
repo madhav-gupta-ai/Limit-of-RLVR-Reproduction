@@ -377,4 +377,4 @@ the claim or of our budget is exactly the question a follow-up should settle.
   scripts take the number of seeds, the benchmark and the model pair, e.g. `python scripts/passk.py 16 aime24`,
   `python scripts/passk.py 8 aime24 math`.
 - `setup.sh`: fetches the authors' code and applies `EDITS.md`; `./setup.sh gpu` also builds the sampling environment.
-- `slides/index.html`: the slides of the talk (19 October 2026), a self-contained HTML deck.
+- `slides/slides.html`: the slides of the talk (19 October 2026), a self-contained HTML deck.

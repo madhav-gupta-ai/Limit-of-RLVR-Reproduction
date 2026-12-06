@@ -5,7 +5,9 @@ This repository reproduces the main math results of Yue et al., *"Does Reinforce
 Course project for **CSC_53432_EP Large Language Models (2026)** at **École Polytechnique, Paris**, taught by **Professor Guokan Shang**. 
 Full project report included and available at [REPORT.md](REPORT.md).
 
-The slides from the 20-minute talk are in [slides/index.html](slides/index.html): open the file in a browser and step through with the arrow keys.
+A study by Matthieu El Rassi, Madhav Gupta and Taline Ouayjan.
+
+The slides from the 20-minute talk are in [slides/slides.html](slides/slides.html): open the file in a browser and step through with the arrow keys.
 
 ## How it works
 
